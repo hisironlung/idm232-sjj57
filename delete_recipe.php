@@ -123,7 +123,7 @@ $recipes = mysqli_fetch_all(
 
     <section id="delete">
 
-        <form action="delete_recipe.php" method="post" class="recipemenu">
+        <form action="delete_recipe.php" method="post" class="recipemenu" onsubmit="return confirm('Are you sure you want to delete this recipe?');">
             <label for="recipe_id">Select Recipe</label>
 
             <select name="recipe_id" id="recipe_id">

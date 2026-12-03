@@ -24,6 +24,7 @@ if (!isset($_SESSION['user_id'])) {
 
     <div class="lognav">
       <a href="index.php">Go to Cookbook</a>
+      <a href="edit_recipe.php">Edit Recipes</a>
       <a href="logout.php">Log out</a>
     </div>
 

@@ -94,80 +94,217 @@ if (!isset($_SESSION['user_id'])) {
 
 
 
-    <?php
-    $errors = [];
-    $success = false;
-    $selected_recipe = null;
+<?php
+    
+$errors = [];
+$success = false;
+$selected_recipe = null;
+$upload_folder = __DIR__ . '/assets/images/uploads/';
+$image = '';
 
-    if (isset($_POST['update_recipe'])) {
-        $recipe_id = (int) ($_POST['recipe_id'] ?? 0);
-        $title = trim($_POST['title'] ?? '');
-        $subtext = trim($_POST['subtext'] ?? '');
-        $description = trim($_POST['description'] ?? '');
-        $category = (int) ($_POST['category'] ?? 0);
-        $servings = (int) ($_POST['servings'] ?? 0);
+if (isset($_POST['update_recipe'])) {
+    $recipe_id = (int) ($_POST['recipe_id'] ?? 0);
+    $title = trim($_POST['title'] ?? '');
+    $subtext = trim($_POST['subtext'] ?? '');
+    $description = trim($_POST['description'] ?? '');
+    $category = (int) ($_POST['category'] ?? 0);
+    $servings = (int) ($_POST['servings'] ?? 0);
 
-        if ($recipe_id <= 0) {
-            $errors[] = 'Invalid recipe.';
+    if ($recipe_id <= 0) {
+        $errors[] = 'Invalid recipe.';
+    }
+
+    if ($title === '') {
+        $errors[] = 'Recipe name is required.';
+    }
+
+    if ($subtext === '') {
+        $errors[] = 'Recipe subtext is required.';
+    }
+
+    if ($description === '') {
+        $errors[] = 'Recipe description is required.';
+    }
+
+    if ($category < 1 || $category > 6) {
+        $errors[] = 'Valid recipe category is required.';
+    }
+
+    if ($servings <= 0) {
+        $errors[] = 'Recipe servings are required.';
+    }
+
+    if ($recipe_id > 0) {
+        $result = mysqli_execute_query(
+            $conn,
+            'SELECT id, title, subtext, description,
+                    category_id, servings, image
+             FROM recipes
+             WHERE id = ?',
+            [$recipe_id]
+        );
+
+        $selected_recipe = mysqli_fetch_assoc($result);
+
+        if (!$selected_recipe) {
+            $errors[] = 'Recipe not found.';
+        } else {
+            $image = $selected_recipe['image'];
         }
+    }
 
-        if ($title === '') {
-            $errors[] = 'Recipe name is required.';
-        }
+    $new_image = false;
 
-        if ($subtext === '') {
-            $errors[] = 'Recipe name is required.';
-        }
+    if (isset($_FILES['image']) &&
+        !is_array($_FILES['image']['error']) &&
+        $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
 
-        if ($description === '') {
-            $errors[] = 'Recipe name is required.';
-        }
+        $new_image = true;
 
-        if ($category <= 0) {
-            $errors[] = 'Recipe category is required.';
-        }
-
-        if ($servings <= 0) {
-            $errors[] = 'Recipe servings are required.';
+        if ($_FILES['image']['error'] !== UPLOAD_ERR_OK) {
+            $errors[] = 'Image upload failed.';
         }
 
         if (empty($errors)) {
+            $max_bytes = 2 * 1024 * 1024;
+
+            if ($_FILES['image']['size'] <= 0 ||
+                $_FILES['image']['size'] > $max_bytes) {
+                $errors[] = 'Image must be 2 MB or smaller.';
+            }
+        }
+
+        if (empty($errors)) {
+            if (!is_uploaded_file($_FILES['image']['tmp_name'])) {
+                $errors[] = 'Invalid uploaded file.';
+            } else {
+                $finfo = new finfo(FILEINFO_MIME_TYPE);
+
+                $mime = $finfo->file(
+                    $_FILES['image']['tmp_name']
+                );
+
+                $ext_map = [
+                    'image/jpeg' => 'jpg',
+                    'image/png' => 'png',
+                    'image/webp' => 'webp',
+                ];
+
+                if (!isset($ext_map[$mime])) {
+                    $errors[] = 'Image type is not allowed.';
+                }
+            }
+        }
+
+        if (empty($errors)) {
+            $image_info = @getimagesize(
+                $_FILES['image']['tmp_name']
+            );
+
+            if ($image_info === false ||
+                $image_info['mime'] !== $mime) {
+                $errors[] = 'Invalid image file.';
+            }
+        }
+
+        if (empty($errors)) {
+            $ext = $ext_map[$mime];
+
+            $safe_name = bin2hex(random_bytes(16)) . '.' . $ext;
+        }
+
+        if (empty($errors)) {
+            $target = $upload_folder . $safe_name;
+
+            if (!move_uploaded_file(
+                $_FILES['image']['tmp_name'],
+                $target
+            )) {
+                $errors[] = 'Could not save image.';
+            } else {
+                $image = 'assets/images/uploads/' . $safe_name;
+            }
+        }
+    }
+
+    if (empty($errors)) {
+        try {
             mysqli_execute_query(
                 $conn,
                 'UPDATE recipes
-                SET title = ?, subtext = ?, description = ?, category_id = ?, servings = ?
-                WHERE id = ?',
-                [$title, $category, $servings, $recipe_id]
+                 SET title = ?,
+                     subtext = ?,
+                     description = ?,
+                     category_id = ?,
+                     servings = ?,
+                     image = ?
+                 WHERE id = ?',
+                [
+                    $title,
+                    $subtext,
+                    $description,
+                    $category,
+                    $servings,
+                    $image,
+                    $recipe_id
+                ]
             );
 
             $success = true;
+
+        } catch (mysqli_sql_exception $e) {
+            error_log($e->getMessage());
+            $errors[] = 'Could not update recipe.';
+
+            if ($new_image && isset($target) && is_file($target)) {
+                unlink($target);
+            }
         }
     }
 
-    if (isset($_POST['edit_recipe'])) {
+    if ($selected_recipe) {
+        $selected_recipe['title'] = $title;
+        $selected_recipe['subtext'] = $subtext;
+        $selected_recipe['description'] = $description;
+        $selected_recipe['category_id'] = $category;
+        $selected_recipe['servings'] = $servings;
+
+        if ($success) {
+            $selected_recipe['image'] = $image;
+        }
+    }
+}
+
+// Select a recipe to edit
+if (isset($_POST['edit_recipe'])) {
     $recipe_id = (int) ($_POST['recipe_id'] ?? 0);
 
-        if ($recipe_id > 0) {
-            $result = mysqli_execute_query(
-                $conn,
-                'SELECT id, title, subtext, description, category_id, servings
-                FROM recipes
-                WHERE id = ?',
-                [$recipe_id]
-            );
+    if ($recipe_id > 0) {
+        $result = mysqli_execute_query(
+            $conn,
+            'SELECT id, title, subtext, description,
+                    category_id, servings, image
+             FROM recipes
+             WHERE id = ?',
+            [$recipe_id]
+        );
 
-            $selected_recipe = mysqli_fetch_assoc($result);
-        }
+        $selected_recipe = mysqli_fetch_assoc($result);
     }
+}
 
+    // Get all recipes for dropdown
     $recipes_result = mysqli_execute_query(
         $conn,
         'SELECT id, title FROM recipes ORDER BY title'
     );
 
-    $recipes = mysqli_fetch_all($recipes_result, MYSQLI_ASSOC);
-
+    $recipes = mysqli_fetch_all(
+        $recipes_result,
+        MYSQLI_ASSOC
+    );
     ?>
+
 
     <section id="update">
 
@@ -194,7 +331,7 @@ if (!isset($_SESSION['user_id'])) {
 
         <?php if ($selected_recipe): ?>
 
-        <form action="update_recipe.php" method="post" class="recipemenu">
+        <form action="update_recipe.php" method="post" enctype="multipart/form-data" class="recipemenu">
 
             <input type="hidden" name="recipe_id" value="<?php echo (int) $selected_recipe['id']; ?>">
 
@@ -274,12 +411,38 @@ if (!isset($_SESSION['user_id'])) {
                 <input type="number" name="servings" id="servings" value="<?php echo (int) $selected_recipe['servings']; ?>" required>
             </div>
 
+            <div>
+    <label for="image">Recipe Image</label>
+
+    <?php if (!empty($selected_recipe['image'])): ?>
+        <img
+            src="<?php echo htmlspecialchars(
+                $selected_recipe['image'],
+                ENT_QUOTES,
+                'UTF-8'
+            ); ?>"
+            alt="Current Recipe Image"
+            width="200"
+        >
+    <?php endif; ?>
+
+    <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
+
 
             <button type="submit" name="update_recipe">Update Recipe</button>
 
         </form>
         <?php endif; ?>
 
+        <?php if (!empty($errors)): ?>
+
+            <?php foreach ($errors as $error): ?>
+                <p class="errors">
+                    <?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?>
+                </p>
+            <?php endforeach; ?>
+
+        <?php endif; ?>
 
         <?php if ($success === true): ?>
 

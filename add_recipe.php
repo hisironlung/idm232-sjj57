@@ -265,29 +265,6 @@ if (!isset($_SESSION['user_id'])) {
 
             <h3>Recipe Submitted!</h3>
 
-            <!--<p>
-                You added:
-                <?php //echo htmlspecialchars($recipe, ENT_QUOTES, 'UTF-8'); ?>
-            </p>
-
-            <p>
-                Category:
-                <?php //echo htmlspecialchars($category, ENT_QUOTES, 'UTF-8'); ?>
-            </p>
-
-            <p>
-                Servings:
-                <?php //echo htmlspecialchars((string) $servings, ENT_QUOTES, 'UTF-8'); ?>
-            </p>
-
-            <p>Steps:</p>
-
-            <?php //foreach ($steps as $step): ?>
-                <p>
-                    <?php //echo htmlspecialchars($step, ENT_QUOTES, 'UTF-8'); ?>
-                </p>
-            <?php //endforeach; ?>
-
         <?php endif; ?>
 
 
