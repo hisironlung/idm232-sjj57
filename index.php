@@ -139,7 +139,7 @@ return mysqli_stmt_get_result($statement);
         $result = mysqli_execute_query(
             $conn,
             'SELECT *
-            FROM recipes'
+            FROM recipes' 
         );
 
     }

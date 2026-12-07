@@ -148,11 +148,23 @@ header h1{
     width: fit-content;
 }
 
+#update{
+    background-color: var(--black);
+    margin-top: 1vw;
+    margin-bottom: 2vw;
+    padding: 1vw;
+    width: fit-content;
+}
+
 #recipedata div #image{
     color: var(--white);
 }
 
 #add p{
+    color: var(--white);
+}
+
+#update p, #update h3{
     color: var(--white);
 }
 

@@ -275,7 +275,7 @@ if (isset($_POST['update_recipe'])) {
     }
 }
 
-// Select a recipe to edit
+
 if (isset($_POST['edit_recipe'])) {
     $recipe_id = (int) ($_POST['recipe_id'] ?? 0);
 
@@ -293,7 +293,6 @@ if (isset($_POST['edit_recipe'])) {
     }
 }
 
-    // Get all recipes for dropdown
     $recipes_result = mysqli_execute_query(
         $conn,
         'SELECT id, title FROM recipes ORDER BY title'
@@ -411,23 +410,25 @@ if (isset($_POST['edit_recipe'])) {
                 <input type="number" name="servings" id="servings" value="<?php echo (int) $selected_recipe['servings']; ?>" required>
             </div>
 
-            <div>
     <label for="image">Recipe Image</label>
 
-    <?php if (!empty($selected_recipe['image'])): ?>
-        <img
-            src="<?php echo htmlspecialchars(
-                $selected_recipe['image'],
-                ENT_QUOTES,
-                'UTF-8'
-            ); ?>"
-            alt="Current Recipe Image"
-            width="200"
-        >
-    <?php endif; ?>
+        <?php if (!empty($selected_recipe['image'])): ?>
+            <div>
+                <img
+                src="<?php echo htmlspecialchars(
+                    $selected_recipe['image'],
+                    ENT_QUOTES,
+                    'UTF-8'
+                ); ?>"
+                alt="Current Recipe Image"
+                width="200"
+            >
+            
+            
+        <?php endif; ?>
 
-    <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
-
+            <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp">
+            </div>
 
             <button type="submit" name="update_recipe">Update Recipe</button>
 
