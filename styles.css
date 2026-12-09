@@ -27,6 +27,10 @@ body{
     padding: 0;
 }
 
+#hl-aria-live-message-container {
+  display: none !important;
+}
+
 p, h1, h2, h3, h4{
     margin: 0;
 }
