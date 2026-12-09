@@ -453,6 +453,7 @@ footer{
     background-color: var(--orange);
     padding: 3vw 2vw;
     color: white;
+    margin-top: 3vw;
 }
 
 footer article{
