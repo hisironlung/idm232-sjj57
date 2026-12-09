@@ -1,0 +1,111 @@
+*{
+    box-sizing: border-box;
+}
+
+:root{
+    --orange: #b54305;
+    --lightorange: #fcbc9d;
+    --red: #ff230a;
+    --black: #000;
+    --white: #fff;
+    --grey: #afa3a3;
+    --darkgrey: #837777;
+}
+
+@font-face {
+    font-family: 'Jacques Francois';
+    src: url('fonts/Jacques_Francois/JacquesFrancois-Regular.ttf');
+}
+
+body{
+    font-family: Jacques Francois, serif;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+h3{
+    font-size: 2.2rem;
+    margin: 0;
+}
+
+p{
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+header{
+    background-color: var(--orange);
+    color: var(--white);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: baseline;
+    column-gap: 2vw;
+}
+
+header a, header a:visited{
+    color: var(--white);
+    text-decoration: none;
+}
+
+header h2{
+    margin-right: 5vw;
+}
+
+#casestudy{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 5vw;
+    margin: 3vw 0;
+}
+
+.section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 80vw;
+    row-gap: 2vw;
+}
+
+.section .paragraphs{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 3vw;
+}
+
+.section .text{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    row-gap: 1.5vw;
+    background-color: var(--orange);
+    padding: 2vw 3vw;
+    color: var(--white);
+    border-radius: 1.5rem;
+}
+
+.section p{
+    line-height: 2rem;
+}
+
+.section .title{
+    background-color: var(--lightorange);
+    padding: 1vw;
+    border-radius: 1.5rem;
+}
+
+.section div{
+    display: flex;
+    flex-direction: column;
+}
+
+.section .image{
+    width: 90%;
+}

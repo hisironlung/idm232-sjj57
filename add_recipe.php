@@ -195,10 +195,6 @@ if (!isset($_SESSION['user_id'])) {
                     $errors[] = 'Recipe servings are required.';
                 }
 
-                if (empty($steps)){
-                    $errors[] = 'At least one step is required.';
-                }
-
                 if (!isset($_FILES['image']) || $_FILES['image']['error'] !== UPLOAD_ERR_OK) {
                     $errors[] = 'Recipe image is required.';
                 }
@@ -285,6 +281,39 @@ if (!isset($_SESSION['user_id'])) {
         
 
     </section>
+
+    <footer>
+    <article>
+        <div>
+            <h1>
+                <a href="index.php">Kellin's Cookbook</a>
+            </h1>
+        </div>
+
+    <div>
+        <h1>IDM 232</h1>
+    </div>
+    </article>
+    
+
+    <?php if (isset($_SESSION['user_id'])) { ?>
+        <div>
+            <a href="edit_recipe.php">Edit Recipes</a>
+        </div>
+                
+    <?php } ?>
+
+    <?php if (isset($_SESSION['user_id'])) { ?>
+        <div>
+            <a href="account.php">Account</a>
+        </div>
+                
+    <?php } else{?>
+        <div>
+            <a href="account.php"><h4>Log In</h4></a>
+        </div>
+    <?php }?>
+</footer>
 
 
     <script src="add_recipe.js"></script>

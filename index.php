@@ -94,6 +94,10 @@ return mysqli_stmt_get_result($statement);
                 <a href="account.php"><h4>Log In</h4></a>
             </div>
         <?php }?>
+
+        <div>
+            <a href="casestudy/casestudy.html">Case Study</a>
+        </div>
     </header>
 
     </section>

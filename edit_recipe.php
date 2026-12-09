@@ -75,6 +75,46 @@ if (!isset($_SESSION['user_id'])) {
             </div>
         </a>
 
+        <a href="read_recipe.php">
+            <div>
+                <h3>View Recipes</h3>
+            </div>
+        </a>
+
     </section>
+
+
+    <footer>
+    <article>
+        <div>
+            <h1>
+                <a href="index.php">Kellin's Cookbook</a>
+            </h1>
+        </div>
+
+    <div>
+        <h1>IDM 232</h1>
+    </div>
+    </article>
+    
+
+    <?php if (isset($_SESSION['user_id'])) { ?>
+        <div>
+            <a href="edit_recipe.php">Edit Recipes</a>
+        </div>
+                
+    <?php } ?>
+
+    <?php if (isset($_SESSION['user_id'])) { ?>
+        <div>
+            <a href="account.php">Account</a>
+        </div>
+                
+    <?php } else{?>
+        <div>
+            <a href="account.php"><h4>Log In</h4></a>
+        </div>
+    <?php }?>
+</footer>
 </body>
 </html>

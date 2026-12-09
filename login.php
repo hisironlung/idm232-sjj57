@@ -91,6 +91,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <header>
+        <div>
+            <h1>
+                <a href="index.php">Kellin's Cookbook</a>
+            </h1>
+        </div>
+
+        <div>
+            <h1>IDM 232</h1>
+        </div>
+
+        <?php if (isset($_SESSION['user_id'])) { ?>
+            <div>
+                <a href="edit_recipe.php">Edit Recipes</a>
+            </div>
+                
+        <?php } ?>
+
+        <?php if (isset($_SESSION['user_id'])) { ?>
+            <div>
+                <a href="account.php">Account</a>
+            </div>
+                
+        <?php } 
+        else{?>
+            <div>
+                <a href="account.php"><h4>Log In</h4></a>
+            </div>
+        <?php }?>
+
+        <div>
+            <a href="casestudy/casestudy.html">Case Study</a>
+        </div>
+    </header>
 
 <article class="accounthead">
     <h1>Log In</h1>
@@ -130,7 +164,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <a href="account.php">Back</a>
   </div>
   
+<footer>
+    <article>
+        <div>
+            <h1>
+                <a href="index.php">Kellin's Cookbook</a>
+            </h1>
+        </div>
 
+    <div>
+        <h1>IDM 232</h1>
+    </div>
+    </article>
+    
+
+    <?php if (isset($_SESSION['user_id'])) { ?>
+        <div>
+            <a href="edit_recipe.php">Edit Recipes</a>
+        </div>
+                
+    <?php } ?>
+
+    <?php if (isset($_SESSION['user_id'])) { ?>
+        <div>
+            <a href="account.php">Account</a>
+        </div>
+                
+    <?php } else{?>
+        <div>
+            <a href="account.php"><h4>Log In</h4></a>
+        </div>
+    <?php }?>
+</footer>
 
 </body>
 </html>

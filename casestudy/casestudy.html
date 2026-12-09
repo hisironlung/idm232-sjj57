@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Case Study</title>
+    <link rel="stylesheet" href="casestudy.css">
+</head>
+
+<body>
+    <header>
+        <div>
+            <a href="\index.php">
+                <h1>Kellin's Cookbook</h1>
+            </a>
+        </div>
+
+        <div>
+            <h2>Case Study</h2>
+        </div>
+
+        <div>
+            <a href="\index.php">Cookbook</a>
+        </div>
+
+        <div>
+            <a href="casestudy.html">Case Study</a>
+        </div>
+    </header>
+
+    <section id="casestudy">
+
+        <article class="section">
+            <div class="title">
+                <h3>Overview</h3>
+            </div>
+
+            <div class="text">
+
+            </div>
+        </article>
+
+        <article class="section">
+            <div class="title">
+                <h3>Context and Challenges</h3>
+            </div>
+
+            <div class="paragraphs">
+                <div class="text">
+                    <p>
+                        The purpose of the cookbook project is to be students’ introduction to PHP, and server side web
+                        programming.
+                        Previously, we have learned HTML and CSS for front end programming and designing webpages.
+                        The goal for this assignment was to create a functional cookbook website for visiting users to
+                        browse recipes, and admin users to manage them.
+                        The cookbook requires a fully built out HTML and CSS front end, with a PHP back end that
+                        students
+                        build upon with weekly homework assignments.
+                        Each week of homework serves as practice to become more adept in a new coding language, but also
+                        to
+                        utilize what we have learned that week and apply it to our project.
+                        Additionally, students must participate in weekly check-ins, where they present their homework
+                        for
+                        the week, and how they have integrated it into their website.
+                        A successful project delivers a cookbook with full CRUD functions, search and filter, and gated
+                        admin areas.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <article class="section">
+            <div class="title">
+                <h3>Process and Insights</h3>
+            </div>
+
+            <div class="paragraphs">
+                <div class="text">
+                    <p>
+                        The cookbook project was intended to be built alongside our weekly homework assignments, using
+                        them
+                        as a guide for incorporating the necessary features into our individual projects.
+                        After an introduction, we started with GET and POST, which would later be my methods for
+                        receiving
+                        and reading input through forms.
+                        We created our databases during week 3, which was the first big step in progressing our project.
+                        We could now begin adding in the data that was provided to us by our professor.
+                        I had a slower start to this project, and wasn't quite keeping up with the expectation of
+                        progress
+                        that was set for us.
+                        By week 4, we were expected to have the foundation of our cookbooks ready for our individual
+                        meetings, which required a schema file, a handful of sample recipes to be read, and a working
+                        PHP
+                        file.
+                        I lost most of my credit for having submitted the assignment late, and for missing some of the
+                        assignment’s constraints.
+                        I had only rendered two lines of text on my index page, and had safety flaws in my code.
+                        After my alpha was graded, I understood that I needed to pay more attention to this project.
+                    </p>
+                </div>
+
+                <div class="text">
+                    <p>
+                        I started by adding all 50 of the provided recipes into my database, including their titles,
+                        subtext, descriptions, servings, and images, and began displaying them on the home page.
+                        After polishing their layout on the front end, I began to work on my create, update, and delete
+                        functions.
+                        I created a separate table in my database to store my recipe categories, so I would be able to
+                        link
+                        them and reference them together later in the project.
+                        I started with creating the POST form for the create function, and provided input for each
+                        aspect of
+                        the recipe.
+                        Then, I used an if statement in PHP to safely assign the values to variables using the ??
+                        parameter.
+                    </p>
+
+                    <div class="image">
+                        <img src="images/variables.png" alt="">
+                    </div>
+
+                    <p>
+                        Additionally, I created several if statements to catch any errors with input, such as empty text
+                        and
+                        negative numbers.
+                        If the errors are empty, I use mysqli_execute_query to add the values to their respective
+                        columns in
+                        the database.
+                        I did a similar thing for the update function, except I created a dropdown menu to select a
+                        recipe
+                        to edit, then created a form that would be used to edit the existing data from the recipe table.
+                        I created a series of if statements for when there was a recipe selected, and to catch input
+                        errors
+                        while submitting an edited recipe.
+                        Lastly, I created the delete function, which also used a dropdown menu to select a recipe to be
+                        deleted.
+                        Additionally, I created a confirmation that pops up before a recipe is deleted from the
+                        database.
+                    </p>
+                    <div class="image">
+                        <img src="images/confirm.png" alt="">
+                    </div>
+                </div>
+
+                <div class="text">
+                    <p>
+                        As the course progressed, I began using the code from my homework as a reference when adding on
+                        to
+                        the PHP in my project.
+                        During our week 6 class, we had our lesson on sessions and authentication, which covered
+                        password_hash and password_verify, starting sessions, and logging in.
+                        After this lesson, I was able to start creating gated admin areas in my cookbook, as well as
+                        account
+                        creation and logging in features.
+                        I started by creating my users table in my cookbook database, and created a registration page
+                        with
+                        two inputs for email and password.
+                        I used password_hash to securely hash the passwords, and used INSERT INTO to add the account
+                        information to the table.
+                    </p>
+
+                    <div class="image">
+                        <img src="images/passhash.png" alt="">
+                    </div>
+
+                    <p>
+                        For the login page, I needed to verify the user’s login information, so I created another set of
+                        inputs for email and password, and headed the page with the session_start() function.
+                        I created a set of if statements that would catch user input errors and verify that the account
+                        exists.
+                        If the account can be found, I used the session_regenerate_id function to log the user in, and
+                        the
+                        header function to redirect them to the admin area.
+                    </p>
+
+                    <div class="image">
+                        <img src="images/login.png" alt="">
+                    </div>
+
+                    <p>
+                        At this point, users could access the create, update, and delete functions whether or not they
+                        were
+                        logged in, so I decided to make edits that would restrict these areas.
+                        I added the session_start() function at the start of each page that I wanted to restrict, and
+                        created an if statement that checks whether or not the user is logged in, which will redirect
+                        them
+                        back to the home page if they are not.
+                    </p>
+
+                    <div class="image">
+                        <img src="images/session.png" alt="">
+                    </div>
+                </div>
+
+                <div class="text">
+                    <p>
+                        By week 7, we had to have our beta project prepared for our individual meetings, which required
+                        all
+                        CRUD functions, authentication, and a feature; search, filter, or JSON REST endpoint.
+                        I decided that I would create both search and filter functions for my home page, so I began to
+                        refine the layout of my recipes.
+                        I changed my recipe grid layout so users could see more recipes at once, and began working on a
+                        page
+                        where each individual recipe could be viewed in more depth.
+                        I added an &lt;a&gt; tag to the loop that reads the recipes to the home page, and included a PHP
+                        statement that applies the recipe’s id to the URL so the correct recipe would appear when
+                        clicked
+                        on.
+                    </p>
+                    
+                    <div class="image">
+                        <img src="images/anchor.png" alt="">
+                    </div>
+                    
+                    <p>
+                        On the individual recipe page, I assigned the recipe id from the home page to a variable, and
+                        used
+                        mysqli_execute_query to select the recipe from the database and display its information on the
+                        page.
+                        I used CSS to adjust the layout of the individual recipes, and decided that I would try to
+                        incorporate the update and delete functions into the page.
+                        I created two buttons that take the recipe’s id as input, and redirects users to the update and
+                        delete pages. Additionally, I used the same if statement I previously used to make these
+                        functions
+                        gated to users that are not logged in.
+                    </p>
+                </div>
+
+                <div class="text">
+                    <p>
+                        We had our last lesson during week 8, which covered safe image file handling.
+                        This was the most challenging lesson for me, as it required a lot of steps and unfamiliar
+                        functions.
+                        However, I needed a way to upload images to my database for my create and update recipe
+                        functions.
+                        First, I had to set up the folder that the uploaded images would go to.
+                        For example, I assigned a variable to the upload folder with this line of code: $upload_folder =
+                        __DIR__ . ‘/assets/images/uploads/’.
+                        I created an input in my existing form for images, that used the enctype="multipart/form-data”
+                        attribute so the files could be read in PHP.
+                        I created a series of if statements to check that the file was uploaded, if it is the correct
+                        size,
+                        and if it is the correct file type.
+                    </p>
+
+                    <div class="image">
+                        <img src="images/imagehandle.png" alt="">
+                    </div>
+
+                    <p>
+                        If there are no errors, the file is assigned a secure generated name, and added to the upload
+                        folder.
+                    </p>
+                </div>
+            </div>
+
+
+        </article>
+
+        <article class="section">
+            <div class="title">
+                <h3>The Solution</h3>
+            </div>
+
+            <div class="paragraphs">
+                <div class="text">
+                    <p>
+                        My final cookbook build presents pages where users can search and browse recipes, and editing
+                        functions,
+                        where admin users can view their options for managing their recipes.
+                        The website opens up to the home page where all of the recipes are displayed.
+                        In the header, users can choose to log in, or continue to browse as guests.
+                        The home page provides a search bar with a filter function, where users can search any word and
+                        will be
+                        given results for recipes with that word anywhere in their title.
+                        Additionally, users can use the filter to sift through the 6 different recipe categories;
+                        chicken, beef,
+                        pork, turkey, seafood, and vegetarian.
+                        Any recipe displayed can be clicked on, and will lead to a page that displays more information
+                        about the
+                        recipe, with a larger image.
+                    </p>
+                </div>
+
+                <div class="text">
+                    <p>
+                        After registering an account using the create an account feature, or logging in with an existing
+                        account, users can then access the remaining CRUD functions on the website.
+                        Back on the home page, logged in users can now click on any recipe, and choose to update or
+                        delete it
+                        from its individual page.
+                        I incorporated those features onto the individual pages so right on the home page, admin users
+                        can find
+                        recipes they want to update or delete in a convenient way using the search and filter functions.
+                        Logged in users can also navigate to the ‘Edit Recipes’ link in the header, which will take them
+                        to a
+                        panel of options.
+                        Here, there are options to add, update, and delete recipes in the database.
+                        When adding a recipe, users are prompted to type in the recipe title, description, subtext, and
+                        servings, select the category, add an image, and, optionally, the steps.
+                        I chose to use a dropdown menu for the servings, and set the serving input type to number in
+                        order to
+                        reduce incorrect user input.
+                        When updating a recipe, users can navigate through a dropdown menu and select a recipe.
+                        Then, they will be given a form that is filled in with the existing recipe data where they can
+                        submit
+                        the form with their edits, and the recipe will update in the database.
+                        When deleting a recipe, users can also use a dropdown menu to select a recipe, and will be given
+                        a
+                        confirmation before deleting a recipe.
+                    </p>
+                </div>
+            </div>
+
+
+        </article>
+
+        <article class="section">
+            <div class="title">
+                <h3>Results</h3>
+            </div>
+
+            <div class="paragraphs">
+                <div class="text">
+                    <p>
+                        With the goal of creating a database backed online cookbook, with a browsable recipe library
+                        with gated
+                        admin areas for managing recipes, I would say I had a successful project.
+                        If I were to do anything differently throughout the course of this project, I definitely
+                        would've gotten
+                        more of a head start in working on the front end of my website.
+                        Additionally, I wish that I had worked more on applying my homework assignments to my website
+                        early on,
+                        rather than doing them separately so I would have had an easier time getting the foundation
+                        done.
+                        I would say it was very challenging to learn PHP in comparison to HTML or JavaScript, so it was
+                        difficult to adjust my approach to learning.
+                        However, I believe that by the end of the course, through all of the repetition I encountered
+                        while
+                        completing my assignments and working on my project, I feel like I have a much better grasp on
+                        PHP than
+                        I did halfway through the term.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+
+
+    </section>
+
+
+</body>
+
+</html>

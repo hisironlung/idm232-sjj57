@@ -81,6 +81,9 @@ header h1{
 
 #results{
     margin-bottom: 4vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .recipe{
@@ -423,6 +426,16 @@ label{
 .recipeactions button{
     width: fit-content;
     font-size: 1.5vw;
+}
+
+.adminrecipes{
+    display: grid;
+    grid-template-columns: 25% 25% 25% 25%;
+    width: 85%;
+    column-gap: 3vw;
+    row-gap: 8vw;
+    align-items: center;
+    justify-content: center;
 }
 
 footer{
